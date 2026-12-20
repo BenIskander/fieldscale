@@ -1,0 +1,125 @@
+#estimate {
+  width: min(1340px, 96vw);
+  max-height: 92vh;
+  padding: 0;
+}
+#estimate .bar,
+#estimate .metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 22px;
+  flex-wrap: wrap;
+}
+#estimate h1 {
+  margin-top: 4px;
+  font-size: 23px;
+}
+#estimate .metrics {
+  background: #eff6f2;
+  gap: 6%;
+  font-size: 12px;
+  color: #48605a;
+}
+#estimate strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: #143c30;
+  margin-top: 4px;
+  letter-spacing: -0.65px;
+}
+#estimate .bidstate {
+  margin-left: auto;
+  font-weight: 650;
+}
+#estimate button,
+#estimate select {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 32px;
+}
+#estimate select {
+  max-width: 250px;
+  background: white;
+  padding: 4px 9px;
+}
+#estimate button[data-action="final"],
+#estimate button[data-action="add"],
+#estimate button[data-action="example"] {
+  background: #12674f;
+  color: #fff;
+}
+#estimate .scroll {
+  max-height: 42vh;
+  overflow: auto;
+}
+#estimate table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#estimate th,
+#estimate td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+#estimate th {
+  background: #f5f7f7;
+  position: sticky;
+  top: 0;
+  font-size: 12px;
+  color: #536367;
+}
+#estimate td:first-child,
+#estimate th:first-child {
+  padding-left: 22px;
+}
+#estimate td small {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+}
+#estimate td .bar {
+  gap: 4px;
+  padding: 0;
+  flex-wrap: nowrap;
+}
+#estimate td button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 4px 7px;
+}
+#estimate .ok {
+  color: #11684f;
+}
+#estimate .pending {
+  color: #9a580b;
+}
+#estimate #issues,
+#estimateError {
+  font-size: 13px;
+  padding: 4px 22px;
+  line-height: 1.6;
+}
+#estimateError {
+  color: #9f3419;
+}
+#estimate .bottom {
+  border-top: 1px solid var(--line);
+}
+#showEstimate {
+  background: #1d3834;
+  color: white;
+}
+
+.issueForm{display:grid;gap:14px;width:min(440px,75vw)}
+.issueForm label{display:grid;gap:5px}
+.issueForm textarea{min-height:65px;resize:vertical}
+.issueForm textarea,.issueForm input{border:1px solid var(--line);padding:8px;font:inherit;border-radius:5px}
+.issueForm div{display:flex;gap:8px;justify-content:flex-end}
+#estimate tbody td:nth-child(4) span{font-weight:650;font-variant-numeric:tabular-nums}

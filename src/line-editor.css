@@ -1,0 +1,157 @@
+.fs-line-editor {
+  border: 1px solid #c4d9d0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(700px, calc(100vw - 28px));
+  max-height: 90vh;
+  color: #173b32;
+  background: #fbfdfb;
+  box-shadow: 0 20px 70px #173b3240;
+}
+.fs-line-editor::backdrop {
+  background: #142c2670;
+}
+.fs-line-editor form {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  margin: 0;
+}
+.fs-line-editor header,
+.fs-line-editor footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background: #edf6f1;
+}
+.fs-line-editor header small {
+  color: #39765e;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.fs-line-editor h2,
+.fs-line-editor h3 {
+  margin: 3px 0;
+  color: #173b32;
+}
+.fs-line-editor .editor-body {
+  padding: 18px 22px;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+}
+.fs-line-editor fieldset {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d6e5dc;
+  border-radius: 9px;
+  min-width: 0;
+}
+.fs-line-editor legend {
+  color: #256349;
+  font-weight: 700;
+  padding: 0 5px;
+}
+.fs-line-editor .editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.fs-line-editor label {
+  display: grid;
+  gap: 4px;
+  color: #34594a;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fs-line-editor input:not([type="checkbox"]),
+.fs-line-editor select,
+.fs-line-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c9d9d0;
+  border-radius: 6px;
+  background: #fff;
+  color: #173b32;
+  padding: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+.fs-line-editor .editor-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0;
+}
+.fs-line-editor input[type="checkbox"] {
+  accent-color: #237957;
+  width: auto;
+  margin: 0;
+  display: inline-block;
+}
+.fs-line-editor p {
+  color: #536b5f;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 7px 0;
+}
+.fs-line-editor button {
+  border: 1px solid #b9cfc2;
+  background: #fff;
+  color: #23553e;
+  border-radius: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.fs-line-editor footer {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fs-line-editor .editor-primary {
+  color: white;
+  background: #246b4c;
+  border-color: #246b4c;
+  font-weight: 700;
+}
+.fs-line-editor .editor-preview {
+  background: #e9f5ee;
+  border: 1px solid #c5dfcf;
+  border-radius: 9px;
+  padding: 12px;
+}
+.fs-line-editor dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.fs-line-editor dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fs-line-editor [data-error] {
+  color: #984318;
+}
+.fs-line-editor :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid #237957;
+  outline-offset: 2px;
+}
+.fs-line-editor header,
+.fs-line-editor footer {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .fs-line-editor .editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .fs-line-editor .editor-body {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,49 @@
+main > aside:has(#scopePanel) > :not(#scopePanel) {
+  display: none;
+}
+#scopePanel {
+  font-size: 13px;
+  padding-bottom: 20px;
+}
+#scopePanel small {
+  color: #526762;
+}
+#scopePanel button {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  min-height: 28px;
+}
+#scopePanel .actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0;
+}
+#scopePanel .flags {
+  color: #90521d;
+  line-height: 1.5;
+}
+#scopeStatus {
+  font-size: 12px;
+  color: #455b55;
+}
+#scopePanel article {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 9px;
+}
+#scopePanel .focused {
+  background: #fff4d7;
+}
+#scopePanel .quote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-weight: 560;
+}
+#scopePanel [data-scope="cite"] {
+  color: #13674f;
+  border: 0;
+  font-weight: 600;
+  padding: 0;
+}

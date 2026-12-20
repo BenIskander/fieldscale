@@ -1,0 +1,4 @@
+{
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 }
+}

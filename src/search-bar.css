@@ -1,0 +1,161 @@
+main > aside:has(#symbolSearch) > :not(#symbolSearch) {
+  display: none;
+}
+
+#symbolSearch {
+  padding-top: 14px;
+  font-size: 13px;
+}
+
+#symbolSearch h2 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#symbolSearch .search-heading,
+#symbolSearch .search-actions,
+#symbolSearch .search-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#symbolSearch .search-heading button {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#symbolSearch .search-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 7px 0 10px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+#symbolSearch .search-options label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+#symbolSearch .search-name,
+#symbolSearch .search-variation {
+  grid-column: 1 / -1;
+}
+
+#symbolSearch input:not([type="checkbox"]),
+#symbolSearch select {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: #1b2a30;
+  background: white;
+}
+
+#symbolSearch .search-variation,
+#symbolSearch .search-variation label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#symbolSearch .search-variation {
+  flex-wrap: wrap;
+  column-gap: 13px;
+}
+
+#symbolSearch input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#symbolSearch .search-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+#symbolSearch .search-actions button,
+#symbolSearch [data-search="commit"] {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+#symbolSearch .search-actions button:not(.primary) {
+  border-color: var(--line);
+}
+
+#symbolSearch [data-search="run"],
+#symbolSearch [data-search="cancel"] {
+  margin-left: auto;
+}
+
+#searchStatus {
+  margin-top: 8px;
+  line-height: 1.35;
+  color: var(--dim);
+  white-space: pre-line;
+}
+
+#symbolSearch .search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+#searchIncluded {
+  flex-shrink: 0;
+  color: var(--dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#learning {
+  border-top: 1px solid var(--line);
+  margin: 13px 0;
+  padding: 12px 0;
+  color: var(--dim);
+}
+#learning summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #144e3f;
+}
+#learning small {
+  display: block;
+  line-height: 1.5;
+  margin: 9px 0;
+}
+#learning label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#learning input {
+  width: auto;
+  height: auto;
+}
+@media (max-width: 1350px) {
+  nav {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+  nav button {
+    padding-inline: 7px;
+  }
+  #revision span {
+    display: none;
+  }
+}
