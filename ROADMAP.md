@@ -1,8 +1,8 @@
 # Roadmap
 
-## Current source release
+## Current evaluation build
 
-Version 0.4.1 provides a quantity-only handoff for early validation. The workflow includes checked manual takeoff, reviewed quantity lines, comparisons, revision review, local recovery and fresh exports. Synthetic checks do not establish field accuracy.
+[Version 0.4.1](https://github.com/BenIskander/fieldscale/releases/tag/v0.4.1) is an unsigned Windows x64 evaluation build. It provides a quantity-only handoff for early validation. The workflow includes checked manual takeoff, reviewed quantity lines, comparisons, revision review, local recovery and fresh exports. Synthetic checks do not establish field accuracy.
 
 ## Historical milestones
 

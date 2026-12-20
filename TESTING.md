@@ -31,7 +31,7 @@ Source edits invalidate only affected outputs. Validate revision transfer, undo,
 
 Run npm run verify. The Cedar Annex set is generated inside .verify. Check actual 2400 × 3600 page rasters at 100 ppi, 36 px template, quarter turns and 85% threshold. Require one match within five paper points of every synthetic visual target, no distractor hits, an empty third page and abort acknowledgement within one second. Treat identical legend and schedule matches as false positives for installed takeoff. Willow Creek uses an 82% threshold and two explicit legend exclusions. These controlled regression measurements are separate from field evaluation.
 
-Before evaluating learning, reserve unseen projects and split by project family. No corrections from held-out pages may train a model. Associate predictions one to one on sheet and class at IoU ≥ 0.50. Count unmatched predictions and duplicates as false positives and misses as false negatives. Report empty denominators as unavailable. Record raw precision, recall, F1, legend and schedule leakage, counts, quantity and export errors, unit errors, settings, model, hardware and timing by class and project. Keep empty pages separate. Compare manual, baseline and learned workflows with order counterbalanced and all correction time included. Require five authorized unseen projects, 200 installed targets, ≥95% precision, ≥90% recall, ≤1% leakage, 20% lower median review time and no worse corrected errors. Require at least two percentage points F1 gain over baseline with no slower review or worse corrected counts to promote learning. No current field evidence.
+Before evaluating learning, reserve unseen projects and split by project family. No corrections from held-out pages may train a model. Associate predictions one to one on sheet and class at IoU ≥ 0.50. Count unmatched predictions and duplicates as false positives and misses as false negatives. Report empty denominators as unavailable. Record raw precision, recall, F1, legend and schedule leakage, counts, quantity and export errors, unit errors, settings, model, hardware and timing by class and project. Keep empty pages separate. Compare manual, baseline and learned workflows with order counterbalanced and all correction time included. Require at least five authorized, previously unseen project families, at least 200 installed targets, ≥95% precision, ≥90% recall, ≤1% leakage, 20% lower median review time and no worse corrected errors. Require at least two percentage points F1 gain over baseline with no slower review or worse corrected counts to promote learning. No current field evidence.
 
 ## Controlled v0.3 results
 
@@ -54,7 +54,7 @@ The apparent learned count error was zero because two misses canceled two false 
 
 ## Packaged validation on Windows x64
 
-Build the Windows package from README. Set FIELDSCALE_EXE to the absolute path of the generated win-unpacked/Fieldscale.exe. Run `node tests/desktop.mjs` and `node tests/desktop-analysis.mjs`. These automate file selections with real archive and workbook I/O. For the large synthetic test run `node tools/large.mjs` and `node tools/performance.mjs`.
+Follow the [source build instructions](README.md#run-locally). For the unpacked application, run `npm run windows -- --dir` and set `FIELDSCALE_EXE` to the absolute path of `.verify/windows/win-unpacked/Fieldscale.exe`. Run `node tests/desktop.mjs` and `node tests/desktop-analysis.mjs`. These automate file selections with real archive and workbook I/O. For the large synthetic test run `node tools/large.mjs` and `node tools/performance.mjs`.
 
 In a disposable offline Windows guest, test the previous application upgrade, launch, optional association, creation of two fictional projects, abrupt termination, recovery into copies, export, reinstall, shell activation, reopen and uninstall. Verify original projects, exports and profile data remain. Repeat with an existing unrelated file handler. The guest-only harness requires its own test driver, which is separate from the installed application. Also interrupt a temporary archive write in isolation and verify the earlier project remains readable.
 
@@ -72,7 +72,7 @@ Ryzen AI MAX+ 395, Windows 11 Pro 26300, cold profiles with OS caches retained. 
 Follow [the field protocol](docs/FIELD_PROTOCOL.md) before collecting any data. Use anonymous identifiers. Keep inputs and reports in a private folder outside the repository. On Windows, feed UTF-8 JSON to Node through standard input. Example with fictional data only
 
 ```powershell
-Get-Content -Raw -Encoding UTF8 .\local\study.json | node tools/field-validation.mjs
+Get-Content -Raw -Encoding UTF8 "$HOME\FieldscaleStudies\study.json" | node tools/field-validation.mjs
 ```
 
 ```json

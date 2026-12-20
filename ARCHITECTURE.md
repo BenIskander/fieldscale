@@ -16,7 +16,7 @@ Revision review registers corresponding points and requires a decision for each 
 
 The versioned archive contains JSON and the original PDF with SHA-256 integrity checks. Checksums detect corruption and do not establish authorship. Recovery uses transactional IndexedDB checkpoints and restores into a separate project. Keep a portable copy outside the profile.
 
-The desktop file bridge selects local files and writes a verified temporary sibling before replacement. An external writer can still change the destination after the final check. Use local storage and a single writer. Browser and desktop profiles are separate.
+The desktop file bridge writes a verified temporary file beside the destination. A project save can replace an existing `.fieldscale` file after checking it for changes. An external writer can still change it after the final check. Excel and CSV exports use a hard link to create a new file, so they require a fresh filename on a filesystem that supports hard links. Use local storage and a single writer. Browser and desktop profiles are separate.
 
 ## Assisted review
 

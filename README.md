@@ -2,7 +2,7 @@
 
 **Measure construction drawings, review scope and hand off verified quantities to Excel.** Fieldscale runs locally on Windows. Your drawings stay on your device.
 
-[Download Windows x64](https://github.com/BenIskander/fieldscale/releases/download/v0.4.1/Fieldscale-0.4.1-Windows-x64.exe) · [Release notes](https://github.com/BenIskander/fieldscale/releases/tag/v0.4.1) · [Validation](TESTING.md)
+[Download Windows x64](https://github.com/BenIskander/fieldscale/releases/download/v0.4.1/Fieldscale-0.4.1-Windows-x64.exe) · [Release notes](https://github.com/BenIskander/fieldscale/releases/tag/v0.4.1) · [Checksums](https://github.com/BenIskander/fieldscale/releases/download/v0.4.1/SHA256SUMS.txt) · [Validation](TESTING.md)
 
 **v0.4.1 is an unsigned evaluation build.** Check quantities against the issued documents and obtain independent verification before any bid use. The installer includes the offline runtime and English OCR. You do not need Node or Python to run the installed application.
 
@@ -10,11 +10,14 @@
 
 ## Try one revision
 
-In the fictional Willow Creek project, open **Quantities**, load the sample quantities and approve all four lines. Return to the drawing and select **Floor slab**. Widen the opening from 8 ft to 10 ft and apply the change. Only concrete and flooring need review again. The opening does not change the outer trim or installed fixture count. Undo restores the original quantities while keeping the two affected approvals on hold.
+1. In the fictional Willow Creek project, open **Quantities**, load the sample quantities and approve all four lines.
+2. Return to the drawing, select **Floor slab** and widen the opening from 8 ft to 10 ft. Apply the edit. The net area falls from 1,152 to 1,140 ft².
+3. Reopen **Quantities**. **Ready-mix concrete** and **Floor finish** need review. **Base trim** and **Light fixtures** stay approved. Undo restores the original measurements and leaves the two affected approvals on hold.
+4. Check the measurements you intend to keep and reapprove the two affected lines. Resolve any outstanding scope or unmapped work before choosing **Export Excel**.
 
 ![Reviewed quantities and their source measurements](docs/quantities.png)
 
-Select **Trade workbook** for linked trade sheets or **Consolidated BOQ** for one list organized by documented specification divisions. Use only the yellow input cells on Takeoff in a separate Excel copy. Keep completed workbooks outside the project.
+**Approved CSV** exports only approved, non-excluded lines, even while other lines await review. For Excel, select **Trade workbook** for linked trade sheets or **Consolidated BOQ** for one list organized by documented specification divisions. Use only the yellow input cells on Takeoff in a separate Excel copy. Keep completed workbooks outside the project.
 
 Maintained by **Ben Iskander** · MIT license · Developed with AI assistance and automated checks.
 
@@ -24,7 +27,7 @@ We're working toward faster review of repeated symbols and clearer checks across
 
 ## Run locally
 
-The reference environment is Windows with Node 24, Microsoft Edge and Python 3.13. From the project directory run
+These steps are for the source checkout. On Windows, use Node.js 24, Microsoft Edge and 64-bit CPython 3.13. Check that `python --version` selects that interpreter. The local workbook exporter calls `python` by name. From the project directory run
 
 ```sh
 npm ci --ignore-scripts
@@ -34,7 +37,7 @@ npm run build
 npm run preview
 ```
 
-Open http://127.0.0.1:48236/ in Edge. Use the fictional sample to explore the workflow. Run `npm run verify` for the automated validation suite with its required ports available.
+Open http://127.0.0.1:48236/ in Edge. Use the fictional sample to explore the workflow. Stop the preview with Ctrl+C before running `npm run verify`. The suite starts its own servers on ports 48236 and 48238.
 
 For a local Windows desktop build, also run
 
@@ -43,7 +46,7 @@ node node_modules/electron/install.js
 npm run windows
 ```
 
-Desktop packaging may require additional build dependencies. Availability and signing of an installer are not guaranteed.
+The Windows x64 packaging step creates an unsigned installer at `.verify/installer/FieldscaleSetup.exe`. See [packaged validation](TESTING.md#packaged-validation-on-windows-x64) for the desktop checks.
 
 ## Measure and review
 
@@ -66,4 +69,4 @@ Measurement and symbol modules were adapted from Ben Iskander's Plan Review unde
 
 ### Existing local projects
 
-Open an earlier project as a separate copy. Check the retained geometry, reconcile earlier assumptions and exclusions, then reapprove the quantities. Older financial fields, templates, snapshots, overrides and free-text history remain only in the original file. Keep that original as your historical record. The app does not open or update an estimator's completed workbook. Choose a fresh filename for each handoff.
+Open an earlier project as a separate copy. Compare the retained geometry, assumptions, exclusions and overrides with the original. In **Quantities → Scope & issue**, clear **Outstanding scope or conflicts** only after resolving the listed questions. Choose **Save scope**, then review and reapprove the affected lines. Check the specification divisions before exporting a consolidated BOQ. Older financial fields, templates, snapshots, overrides and free-text history remain only in the original file. Keep that original as your historical record. The app does not open or update an estimator's completed workbook. Choose a fresh filename for each handoff.
